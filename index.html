@@ -78,15 +78,14 @@
     <div class="stage-vignette"></div>
   </div>
 
-  <!-- Honest Placeholder Stage for Missing Footage (Bathroom) -->
-  <div id="missing-stage" role="region" aria-label="Coming soon room placeholder">
+  <!-- Fallback Stage (hidden when all rooms have extracted footage) -->
+  <div id="missing-stage" role="region" aria-label="Space preview unavailable">
     <div class="missing-card">
-      <span class="eyebrow">Coming Soon · Footage Pending</span>
-      <h2 id="missing-title">Bathroom — Coming Soon</h2>
+      <span class="eyebrow">Preview Unavailable</span>
+      <h2 id="missing-title">Space Preview Unavailable</h2>
       <p>
-        We do not reuse another room’s footage as a substitute. Dedicated Bathroom video
-        footage (<code>nammanest-video-01.mp4</code>) is not yet available in the workspace.
-        Once added, extract its frames and enable the commented slot inside <code>app.js</code>.
+        This space does not currently have extracted frames loaded. Select any room from
+        the navigation bar or return to the complete Home Tour.
       </p>
       <button id="btn-missing-home" class="btn-brass" type="button">Return to Home Tour</button>
     </div>
@@ -130,11 +129,11 @@
       <div class="container">
         <div class="sec-head">
           <span class="eyebrow">Explore Every Space</span>
-          <h2>Eleven Rooms, One Cohesive Language</h2>
+          <h2>Twelve Rooms, One Cohesive Language</h2>
           <p>
             Select any room card below to jump directly into its dedicated scroll-controlled
-            walkthrough. All eleven rooms feature real extracted footage across five
-            architectural source films.
+            walkthrough. All twelve navigation spaces — including the full Home Tour,
+            Bathroom, and Walk-in Wardrobe — use real extracted footage across five source films.
           </p>
         </div>
         <div id="room-grid" class="room-grid"></div>

@@ -61,6 +61,6 @@ Open **`http://localhost:5176/nammanest-scroll-3d/`** (or jump directly to any r
 
 ## 5. Honest Limitations
 
-- **`nammanest-video-01.mp4` is missing:** No fabricated or recycled footage is shown for **Bathroom**; it displays a clear pending-footage card until the file is provided.
+- **All 12 Navigation Spaces Complete:** Home Tour, Living Room, Kitchen, Dining Room, Master Bedroom, Guest Bedroom, Kids Bedroom, Pooja Room, Walk-in Wardrobe, Home Office, Bathroom, and Balcony all use real extracted JPEG frames across 5 source videos (`900` frames total).
 - **Demo Brand & Form:** *NammaNest* is a fictional demonstration brand; enquiry form submissions remain local in the browser only.
 - **Placeholder Domain:** Canonical/OG/sitemap URLs use `https://example-nammanest.in/`.

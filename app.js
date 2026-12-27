@@ -215,7 +215,7 @@
     card.addEventListener('click', () => selectRoom(room.id, true));
     const thumbHtml = room.thumb
       ? `<img src="${room.thumb}" alt="${room.title} — NammaNest luxury modern Indian interior design concept" loading="lazy" />`
-      : `<div class="room-thumb-missing">Coming Soon<br/>Dedicated Bathroom footage pending</div>`;
+      : `<div class="room-thumb-missing">Preview unavailable</div>`;
     card.innerHTML = `
       <div class="room-thumb">${thumbHtml}</div>
       <div class="room-card-body">
@@ -364,9 +364,9 @@
     if (room.missing) {
       stage.classList.add('is-hidden');
       missingStage.classList.add('is-show');
-      missingTitle.textContent = `${room.title} — Coming Soon`;
+      missingTitle.textContent = `${room.title} — Preview Unavailable`;
       runway.classList.add('is-short');
-      hudReadout.textContent = 'COMING SOON';
+      hudReadout.textContent = 'UNAVAILABLE';
       hudFill.style.width = '0%';
       loader.classList.add('is-done');
     } else {
