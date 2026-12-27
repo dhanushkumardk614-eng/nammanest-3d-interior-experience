@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NammaNest | Interactive 3D Luxury Indian Home Experience — Coimbatore</title>
+  <meta name="description" content="Explore NammaNest's interactive 12-room virtual home tour featuring photorealistic scroll-controlled walkthroughs in teak, marble, antique brass, and warm architectural lighting." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dhanushkumardk614-eng.github.io/nammanest-3d-interior-experience/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NammaNest — Interactive 3D Luxury Indian Home Experience" />
+  <meta property="og:description" content="Click any room — Living Room, Kitchen, Dining, Pooja Room, Master Suite, Kids & Guest Bedrooms, Wardrobe, Home Office, Balcony — and scroll smoothly through real extracted frames." />
+  <meta property="og:url" content="https://dhanushkumardk614-eng.github.io/nammanest-3d-interior-experience/" />
+  <meta property="og:locale" content="en_IN" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Reused valid FAQPage JSON-LD from Task 3 deliverable 08-faq-schema.json -->
+  <!-- Note: Google does not guarantee FAQ rich-result display. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When should I start planning interiors after buying a 2BHK or 3BHK apartment in Coimbatore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is best to start planning a few months before handover (or immediately after receiving your final floor plan). Early planning gives you enough time to review layouts, compare materials calmly, coordinate electrical or false ceiling changes, and avoid rushed decisions once you are ready to move in."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is usually included in full-home modular interior design?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A typical modular scope covers the modular kitchen, bedroom wardrobes and lofts, TV unit, foyer or shoe rack, crockery unit, and pooja unit. Items such as false ceiling, electrical rework, painting, loose furniture (sofas, beds, dining tables), appliances, and soft furnishings are often quoted separately, so always verify inclusions and exclusions in writing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which modular kitchen layout works best for Indian cooking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L-shaped and parallel (galley) layouts work very well for most 2BHK and 3BHK apartments because they keep cooking, chopping, and washing zones within easy reach while preserving movement space. U-shaped kitchens suit wider rooms that need extra counter area. The ideal layout depends on your actual wall dimensions, window placement, and utility balcony door."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Polished Loading Screen -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-brand">NAMMANEST</div>
+    <div class="loader-sub">Interactive 3D Luxury Indian Home</div>
+    <div class="loader-track"><div id="loader-bar"></div></div>
+    <div id="loader-count">Loading frames…</div>
+    <div id="loader-err">Some frames could not be loaded. Serve this folder via HTTP with <code>frames/</code>, <code>frames-v2/</code>, and <code>frames-v3/</code> intact.</div>
+  </div>
+
+  <!-- Floating 12-Room Navigation Bar -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#home" class="brand-mark" aria-label="NammaNest Home">NAMMANEST</a>
+      <nav id="room-nav" class="room-nav-scroll" aria-label="Room Navigation"></nav>
+      <button id="btn-home-tour" class="tour-cta-mini" type="button">Home Tour</button>
+    </div>
+  </header>
+
+  <!-- Fixed Full-Screen Canvas Stage -->
+  <div id="stage" aria-hidden="true">
+    <canvas id="walkthrough-canvas"></canvas>
+    <div class="stage-vignette"></div>
+  </div>
+
+  <!-- Honest Placeholder Stage for Missing Footage (Bathroom) -->
+  <div id="missing-stage" role="region" aria-label="Coming soon room placeholder">
+    <div class="missing-card">
+      <span class="eyebrow">Coming Soon · Footage Pending</span>
+      <h2 id="missing-title">Bathroom — Coming Soon</h2>
+      <p>
+        We do not reuse another room’s footage as a substitute. Dedicated Bathroom video
+        footage (<code>nammanest-video-01.mp4</code>) is not yet available in the workspace.
+        Once added, extract its frames and enable the commented slot inside <code>app.js</code>.
+      </p>
+      <button id="btn-missing-home" class="btn-brass" type="button">Return to Home Tour</button>
+    </div>
+  </div>
+
+  <!-- Active Room Overlay -->
+  <div id="scene-overlay" class="scene-overlay">
+    <div class="scene-copy">
+      <span class="eyebrow" id="scene-eyebrow">Complete Virtual Home Tour · Coimbatore</span>
+      <h1 id="scene-title">A Complete Luxury Indian Residence.</h1>
+      <p id="scene-desc">Scroll down to walk forward through the home; scroll up to reverse smoothly.</p>
+      <div class="hero-btn-row">
+        <button id="btn-explore" class="btn-brass" type="button">Explore Your Dream Home</button>
+        <a class="btn-ghost-light" href="#rooms-overview">All 12 Rooms ↓</a>
+      </div>
+    </div>
+
+    <aside class="scene-details" aria-label="Room Design Highlights">
+      <strong>Design Concept Highlights</strong>
+      <ul id="scene-highlights"></ul>
+      <div class="prev-next">
+        <button id="btn-prev" type="button">← Prev Room</button>
+        <button id="btn-next" type="button">Next Room →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Scroll Progress HUD -->
+  <div id="hud-bottom" class="hud-bottom">
+    <div class="hud-track"><div id="hud-fill"></div></div>
+    <span id="hud-readout">HOME · 001 / 135</span>
+  </div>
+
+  <!-- Tall Scroll Runway -->
+  <div id="runway" aria-hidden="true"></div>
+
+  <!-- Portfolio Sections Below the Runway -->
+  <main class="portfolio-body">
+    <!-- Selected Room Highlights -->
+    <section id="rooms-overview" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Explore Every Space</span>
+          <h2>Eleven Rooms, One Cohesive Language</h2>
+          <p>
+            Select any room card below to jump directly into its dedicated scroll-controlled
+            walkthrough. All eleven rooms feature real extracted footage across five
+            architectural source films.
+          </p>
+        </div>
+        <div id="room-grid" class="room-grid"></div>
+      </div>
+    </section>
+
+    <!-- Design Philosophy -->
+    <section id="philosophy" class="sec sec-dark">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Interior Design Philosophy</span>
+          <h2>Warm Craft, Everyday Function.</h2>
+          <p>Illustrative principles guiding modern Indian apartment design in Coimbatore — no invented awards, history, or client statistics.</p>
+        </div>
+        <div class="phil-grid">
+          <article class="phil-card"><span>01</span><h3>Lifestyle First</h3><p>Storage, dining flow, pooja rituals, and work corners shaped around real family habits.</p></article>
+          <article class="phil-card"><span>02</span><h3>Climate Aware</h3><p>Cross-ventilation, breathable fabrics, and moisture-resistant boards suited to Tamil Nadu weather.</p></article>
+          <article class="phil-card"><span>03</span><h3>Honest Materiality</h3><p>Teak, walnut, honed beige marble, and antique brass chosen to age gracefully.</p></article>
+          <article class="phil-card"><span>04</span><h3>Layered Light</h3><p>Ambient coves, warm sconces, and task illumination planned before carpentry begins.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials & Finishes Showcase -->
+    <section id="materials" class="sec sec-cream">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Materials &amp; Finishes</span>
+          <h2>The Signature NammaNest Palette</h2>
+          <p>Concept finishes appearing throughout the walkthrough frames.</p>
+        </div>
+        <div class="mat-grid">
+          <article class="mat-tile"><div class="mat-swatch" style="background:linear-gradient(135deg,#6c472c,#2d1e14)"></div><div><h3>Teak &amp; Walnut</h3><p>Fluted walls, portals, carved pooja arches, and sculptural desks.</p></div></article>
+          <article class="mat-tile"><div class="mat-swatch" style="background:linear-gradient(135deg,#f6f0e5,#d9cbb4)"></div><div><h3>Beige Cream Marble</h3><p>Honed large-format flooring, islands, coffee tables, and diya ledges.</p></div></article>
+          <article class="mat-tile"><div class="mat-swatch" style="background:linear-gradient(135deg,#dcc087,#9e793c)"></div><div><h3>Antique Brass</h3><p>Backlit jaali screens, pendant lights, stool frames, and slim inlays.</p></div></article>
+          <article class="mat-tile"><div class="mat-swatch" style="background:linear-gradient(135deg,#fff0cc,#d4a964)"></div><div><h3>Warm Illumination</h3><p>Recessed coves, under-cabinet strips, and serene bedside glows.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & SEO Design Journal -->
+    <section id="journal" class="sec">
+      <div class="container split-2">
+        <div>
+          <span class="eyebrow">About NammaNest · Coimbatore</span>
+          <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.6vw,3rem);margin:.2rem 0 .8rem;color:var(--walnut)">Modern Indian Homes, Thoughtfully Composed.</h2>
+          <p style="color:var(--ink-muted)">
+            <strong>NammaNest</strong> is a fictional demonstration interior-design brand created for
+            Future Interns Prompt Engineering Task 3. It explores how calm contemporary architecture
+            and South Indian heritage warmth come together for 2BHK and 3BHK homeowners in Coimbatore.
+          </p>
+          <p style="color:var(--ink-muted)">
+            No real company address, client testimonials, awards, search volumes, keyword rankings,
+            or traffic statistics are fabricated anywhere on this site.
+          </p>
+        </div>
+
+        <article class="journal-card">
+          <span class="eyebrow">SEO Design Journal · Task 3 Hub</span>
+          <h3>Complete Home Interior Design Guide for 2BHK &amp; 3BHK Apartments in Coimbatore</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem">
+            Read our full crawlable HTML guide covering layout planning, modular kitchens, wardrobe
+            clearance, BWP/BWR plywood vs HDHMR, layered lighting, cost factors, and all 8 supporting
+            content cluster topics.
+          </p>
+          <a class="btn-brass" href="./guide.html">Read SEO Guide →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Demo Enquiry Section -->
+    <section id="contact" class="sec sec-cream">
+      <div class="container split-2">
+        <div>
+          <span class="eyebrow">Enquiry · Demonstration Form</span>
+          <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.6vw,3rem);margin:.2rem 0 .8rem;color:var(--walnut)">Plan Your Coimbatore Home</h2>
+          <p style="color:var(--ink-muted)">
+            This enquiry form is a frontend demonstration only. Submissions are confirmed locally in
+            your browser and are not transmitted to a live business.
+          </p>
+          <p style="font-size:.86rem;color:var(--ink-muted)">
+            <strong>Placeholder Contact:</strong> [hello@example-nammanest.in] · [+91-XXXXX-XXXXX]
+          </p>
+        </div>
+
+        <form id="enquiry-form" class="enquiry-form">
+          <div class="form-2">
+            <label>Name *<input type="text" required placeholder="Your full name" /></label>
+            <label>Email *<input type="email" required placeholder="you@example.com" /></label>
+          </div>
+          <div class="form-2">
+            <label>Home Type<select><option>2BHK Apartment</option><option>3BHK Apartment</option><option>Independent House</option><option>Renovation</option></select></label>
+            <label>Room Focus<select><option>Full Home Tour</option><option>Living Room</option><option>Modular Kitchen</option><option>Pooja Room</option><option>Master Bedroom</option></select></label>
+          </div>
+          <label>Message<textarea rows="3" placeholder="Tell us about your floor plan or preferred material palette..."></textarea></label>
+          <button class="btn-brass" type="submit">Submit Demo Enquiry</button>
+          <div id="form-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-inner">
+        <div>
+          <strong style="font-family:var(--serif);font-size:1.5rem;letter-spacing:.22em;color:var(--ivory)">NAMMANEST</strong>
+          <p style="margin:.4rem 0 0;max-width:44ch">Interactive 3D Luxury Indian Home Experience — Coimbatore, Tamil Nadu (Demo).</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center">
+          <a href="#home">Home Tour</a>
+          <a href="#rooms-overview">All Rooms</a>
+          <a href="#materials">Materials</a>
+          <a href="./guide.html">SEO Guide</a>
+          <a href="#contact">Enquiry</a>
+        </div>
+      </div>
+      <p class="foot-note">
+        © 2026 NammaNest — Fictional Demonstration Brand created for Future Interns Prompt Engineering Task 3. All design concepts are illustrative.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

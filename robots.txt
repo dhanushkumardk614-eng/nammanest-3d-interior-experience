@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhanushkumardk614-eng.github.io/nammanest-3d-interior-experience/sitemap.xml

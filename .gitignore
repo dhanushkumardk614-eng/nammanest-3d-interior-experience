@@ -1,0 +1,11 @@
+# Local extraction tooling (not needed for static GitHub Pages)
+node_modules/
+package.json
+package-lock.json
+
+# Source videos preserved locally; animated playback uses the 900 extracted JPEG frames
+*.mp4
+
+# OS clutter
+.DS_Store
+Thumbs.db
